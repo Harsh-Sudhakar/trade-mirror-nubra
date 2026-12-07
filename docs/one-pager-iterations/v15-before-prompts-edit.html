@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Trade Mirror · One-pager</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* One accent (the app's indigo), everything else ink and grey. */
+  :root {
+    --ink: #171a23;
+    --body: #3a3f4c;
+    --muted: #7a8090;
+    --rule: #e3e5ec;
+    --accent: #5b5ff0;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 210mm;
+    background: #fff;
+    color: var(--body);
+    font-family: Inter, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 7.8pt;
+    line-height: 1.38;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page { padding: 8.5mm 14mm 6mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; break-after: page; }
+  .page:last-child { break-after: auto; }
+  strong { color: var(--ink); font-weight: 600; }
+  a { color: inherit; }
+
+  header { margin-bottom: 4mm; }
+  .eyebrow { font-size: 7pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 2mm; }
+  .eyebrow b { color: var(--accent); font-weight: 600; }
+  .topline { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3mm; }
+  .problem { margin: 0; font-size: 15pt; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
+  .live { margin: 0; font-size: 7.2pt; color: var(--muted); }
+  .chain { margin: 4mm 0 0; padding: 2.2mm 3.5mm; border-left: 0.7mm solid var(--accent); background: #f5f6ff; font-size: 8.4pt; font-weight: 600; color: var(--ink); }
+  .chain span { font-weight: 400; color: var(--body); }
+  h1 { margin: 0 0 4.5mm; font-size: 12.4pt; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); font-weight: 700; }
+  .scene-h { margin: 0 0 1.4mm; font-size: 9.6pt; font-weight: 600; color: var(--ink); }
+  .lead { margin: 0; font-size: 8.3pt; line-height: 1.48; color: var(--body); }
+
+  .body { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; align-items: start; }
+  section { break-inside: avoid; padding: 1.8mm 0; border-top: 0.25mm solid var(--rule); }
+  section h2 { margin: 0 0 0.9mm; font-size: 6.8pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); line-height: 1.4; }
+  section p { margin: 0 0 1mm; }
+  section p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1mm; padding-left: 4mm; }
+  ul:last-child, ol:last-child { margin-bottom: 0; }
+  li { margin-bottom: 0.4mm; }
+  li ul { margin: 0.4mm 0 0; }
+
+  .cols2 { columns: 1; }
+  .cols2 li { break-inside: avoid; }
+  .two { display: block; }
+  .refs { display: block; font-size: 6.2pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6mm; }
+  .kpi { margin: 0.8mm 0 1mm; padding: 1mm 2mm; background: #f5f6ff; border-radius: 1mm; font-size: 7pt; line-height: 1.4; color: var(--body); }
+  .kpi b { color: var(--accent); font-weight: 700; letter-spacing: 0.05em; font-size: 6.4pt; margin-right: 1.2mm; }
+  .figure { display: grid; grid-template-columns: 1fr 42mm; gap: 5mm; align-items: start; }
+  .figure img { width: 100%; display: block; border: 0.25mm solid var(--rule); border-radius: 1.5mm; }
+
+  footer { margin-top: auto; padding-top: 2.4mm; border-top: 0.25mm solid var(--rule); font-size: 6.5pt; color: var(--muted); line-height: 1.45; }
+
+  /* page 2: prompts table */
+  .p2-intro { margin: 0 0 4mm; font-size: 8.3pt; color: var(--body); max-width: 170mm; }
+  table.prompts { width: 100%; border-collapse: collapse; font-size: 7.3pt; line-height: 1.38; }
+  table.prompts th { text-align: left; font-size: 6.6pt; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); padding: 0 2.5mm 1.6mm 0; border-bottom: 0.4mm solid var(--ink); }
+  table.prompts td { vertical-align: top; padding: 2mm 2.5mm 2mm 0; border-bottom: 0.25mm solid var(--rule); }
+  table.prompts td.n { width: 6mm; color: var(--muted); font-weight: 600; }
+  table.prompts td.pr { width: 72mm; }
+  table.prompts td.pr strong { display: block; margin-bottom: 0.5mm; }
+  table.prompts tr.fail td.n { color: #c2362f; }
+  .failtag { display: block; font-size: 6pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #c2362f; margin-bottom: 0.5mm; }
+
+  /* page 3: evals */
+  .bar3 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; margin: 0 0 3mm; }
+  .bar3 div { border-top: 0.6mm solid var(--accent); padding-top: 1.4mm; font-size: 7pt; line-height: 1.38; }
+  .bar3 b { display: block; font-size: 6.4pt; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6mm; }
+  .bar3 .score { display: block; font-size: 11pt; font-weight: 700; color: var(--ink); margin-top: 1mm; }
+  .bar3 .score.pend { color: #b26a00; }
+  .lbl3 { font-size: 6.6pt; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.4mm; }
+  table.evals { width: 100%; border-collapse: collapse; font-size: 7pt; line-height: 1.32; }
+  table.evals th { text-align: left; font-size: 6.2pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); padding: 0 2mm 1.2mm 0; border-bottom: 0.4mm solid var(--ink); }
+  table.evals td { vertical-align: top; padding: 1.1mm 2mm 1.1mm 0; border-bottom: 0.25mm solid var(--rule); }
+  table.evals tr.grp td { padding-top: 2mm; font-size: 6.4pt; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink); border-bottom: 0.25mm solid var(--ink); }
+  table.evals td.n { width: 4.5mm; color: var(--muted); }
+  table.evals td.c { width: 33mm; font-weight: 600; color: var(--ink); }
+  table.evals td.i { width: 42mm; }
+  table.evals td.e { width: 34mm; }
+  table.evals td.a { width: 18mm; }
+  table.evals td.r { width: 12mm; font-weight: 700; }
+  .pass { color: #18a058; }
+  .pend { color: #b26a00; }
+  table.evals td.f { color: var(--muted); }
+  .two3 { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; margin-top: 3mm; font-size: 7.2pt; }
+  .two3 p { margin: 0 0 1mm; }
+  .two3 ul { margin: 0; padding-left: 3.6mm; }
+  .decision { border-left: 0.7mm solid var(--accent); background: #f5f6ff; padding: 2mm 3mm; }
+  .metrics { margin: 0 0 3mm; font-size: 7pt; line-height: 1.42; color: var(--body); }
+  .metrics b { font-size: 6.4pt; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); margin-right: 1.5mm; }
+
+  /* page 4: working app */
+  .linkcard { display: grid; grid-template-columns: 1fr 34mm; gap: 6mm; align-items: center; border: 0.3mm solid var(--rule); border-left: 0.9mm solid var(--accent); border-radius: 1.5mm; padding: 5mm 6mm; margin: 1mm 0 6mm; background: #f5f6ff; }
+  .linkcard .url { font-size: 15pt; font-weight: 700; letter-spacing: -0.01em; color: var(--accent); text-decoration: none; }
+  .linkcard p { margin: 1.6mm 0 0; font-size: 8.4pt; }
+  #qr svg { width: 34mm; height: 34mm; display: block; }
+  .qrcap { font-size: 6.4pt; color: var(--muted); text-align: center; margin-top: 1mm; }
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; }
+  .h4 { font-size: 6.8pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 2mm; padding-bottom: 1.2mm; border-bottom: 0.25mm solid var(--rule); }
+  .checks { list-style: none; margin: 0; padding: 0; font-size: 8.2pt; line-height: 1.42; }
+  .checks li { position: relative; padding-left: 6mm; margin-bottom: 2.4mm; }
+  .checks li::before { content: '✓'; position: absolute; left: 0; top: -0.2mm; width: 4mm; height: 4mm; border-radius: 1mm; background: #18a058; color: #fff; font-size: 7pt; font-weight: 700; text-align: center; line-height: 4mm; }
+  .checks li span { display: block; color: var(--muted); font-size: 7.4pt; }
+  .tour { margin: 0; padding-left: 4.5mm; font-size: 8.2pt; line-height: 1.42; }
+  .tour li { margin-bottom: 2mm; }
+  .tour li::marker { color: var(--accent); font-weight: 700; }
+  table.traders { width: 100%; border-collapse: collapse; font-size: 7.6pt; margin-top: 1mm; }
+  table.traders td { padding: 1.2mm 2mm 1.2mm 0; border-bottom: 0.25mm solid var(--rule); vertical-align: top; }
+  table.traders td:first-child { font-weight: 600; color: var(--ink); width: 18mm; }
+  .reframe { margin-top: 1.4mm !important; padding-left: 2.4mm; border-left: 0.6mm solid var(--accent); font-weight: 600; color: var(--ink); }
+  table.opts { width: 100%; border-collapse: collapse; margin: 0.4mm 0 1.6mm; }
+  table.opts th { text-align: left; font-size: 6.4pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 0 2mm 0.8mm 0; border-bottom: 0.25mm solid var(--rule); }
+  table.opts td { padding: 0.55mm 2mm 0.55mm 0; border-bottom: 0.25mm solid var(--rule); vertical-align: top; }
+  table.opts td:first-child { width: 36%; color: var(--ink); }
+  table.opts tr.pick td { font-weight: 600; color: var(--ink); }
+  table.opts tr.pick td:first-child { color: var(--accent); }
+  .body.one { display: block; }
+  .body.one section { padding: 1.5mm 0; }
+  .body.one table.opts td:first-child { width: 30%; }
+
+  /* page 4: deeper tests */
+  .blk { margin-bottom: 3.6mm; }
+  .blk h3 { margin: 0 0 1.2mm; font-size: 9pt; color: var(--ink); }
+  .blk h3 span { font-weight: 400; color: var(--muted); font-size: 7.4pt; margin-left: 1.5mm; }
+  .blk p { margin: 0 0 1.2mm; font-size: 7.4pt; line-height: 1.4; }
+  table.deep { width: 100%; border-collapse: collapse; font-size: 6.9pt; line-height: 1.32; }
+  table.deep th { text-align: left; font-size: 6.1pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); padding: 0 2mm 1mm 0; border-bottom: 0.4mm solid var(--ink); }
+  table.deep td { vertical-align: top; padding: 0.9mm 2mm 0.9mm 0; border-bottom: 0.25mm solid var(--rule); }
+  table.deep td.b { font-weight: 600; color: var(--ink); }
+  table.deep td.nw { white-space: nowrap; }
+  .rules2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6mm; font-size: 7pt; line-height: 1.38; margin: 0 0 1.2mm; }
+  .rules2 div { padding: 0.5mm 0; border-bottom: 0.25mm solid var(--rule); display: flex; justify-content: space-between; gap: 2mm; }
+  .rules2 b { color: #18a058; white-space: nowrap; }
+  .caught { border-left: 0.7mm solid #b26a00; background: #fff8ec; padding: 1.6mm 2.6mm; font-size: 7.2pt; line-height: 1.4; margin-top: 1mm; }
+  .learn { margin: 0; padding-left: 4mm; font-size: 7.4pt; line-height: 1.42; }
+  .learn li { margin-bottom: 1.1mm; }
+  .bar3 div { display: flex; flex-direction: column; }
+  .bar3 .score { margin-top: auto; padding-top: 1mm; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="topline"><p class="problem">Problem #3, Post-trade review</p><p class="live">Live: <a href="https://trade-mirror-nine.vercel.app">https://trade-mirror-nine.vercel.app</a></p></div>
+    <h1>Trade Mirror: see the one habit that’s costing you money, and stop it next time</h1>
+    <p class="scene-h">Tuesday, 1:40 pm. Expiry day.</p>
+    <p class="lead">Rahul’s last trade just lost money. Ten minutes later he buys again, at twice his usual size. He did this 9 times in October. The extra size alone cost him <strong>₹13,324, almost half of his ₹28,201 loss.</strong> He never sees it coming.</p>
+    <p class="chain">The goal: help traders stop losing money to their own habits, <span>so they stay and trade longer.</span></p>
+  </header>
+
+  <main class="body one">
+  <section>
+    <h2>My take on the problem</h2>
+    <div>
+      <p>Active option buyers struggle to stop repeating costly habits <strong>because the habits are invisible in a wall of trades, and almost nobody reviews their own trades.</strong></p>
+      <p>This matters because losses repeat. According to SEBI’s report, in FY26, <strong>87.7%</strong> of individual F&amp;O traders lost money, and <strong>90%</strong> of those who had lost in each of the two previous years lost again.¹ Losses repeat because habits repeat.</p>
+      <p class="reframe">So the job isn’t another report. It’s to catch the habit at the one moment it can still be stopped: the order screen.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Why Nubra should solve it</h2>
+    <div>
+      <ul>
+        <li><strong>User impact:</strong>
+          <ul>
+            <li><strong>See the habit, in rupees,</strong> calculated from the trader’s own trades.</li>
+            <li><strong>One change instead of a new strategy.</strong> In the sample month, cutting Vikram’s 12 cheap expiry-day buys would have turned a <strong>₹13,129 loss into a ₹642 gain.</strong></li>
+          </ul>
+        </li>
+        <li><strong>Trust:</strong> the review never advises, blames or blocks an exit. A broker that helps clients lose less earns trust a cheaper broker can’t buy.</li>
+        <li><strong>Business impact:</strong> a broker earns over a trader’s lifetime, and traders tend to quit after a blow-up. With placeholder inputs of 10,000 active traders paying ₹1,500 brokerage a month, cutting monthly churn from 8% to 7% stretches average lifetime from 12.5 to 14.3 months: <strong>about ₹2,700 more per trader, or ₹2.7&nbsp;crore</strong>. The trade-off: some traders will trade a little less.</li>
+        <li><strong>Why Nubra is well placed:</strong> it already holds every trader’s full tradebook and owns the order screen; no outside app has both. It fits Nubra’s mission of tools for serious traders: reviewing your own trades is what disciplined professionals do.</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <h2>The solution space</h2>
+    <div>
+      <table class="opts">
+        <tr><th>Option</th><th>Why not / why</th></tr>
+        <tr><td>A trading journal</td><td>Too much effort; most traders never keep one</td></tr>
+        <tr><td>A P&amp;L dashboard</td><td>Information without a decision</td></tr>
+        <tr><td>An AI chat over your trades</td><td>The trader must know what to ask; it can invent numbers</td></tr>
+        <tr class="pick"><td>A review that ends in a rule</td><td>Chosen: no effort, priced in rupees, acts at the moment it matters</td></tr>
+      </table>
+      <p><strong>What I built:</strong> <strong>See it</strong> (trades read for you monthly), <strong>Price it</strong> (each habit in rupees, with the trades behind it), <strong>Stop it</strong> (one switch makes a rule that asks at the order screen, <em>“This breaks the rule you set. Continue anyway?”</em>).</p>
+      <p><strong>Key design decision:</strong> every rupee is computed by code from the trader’s own trades, never by a language model, and a hedged spread is judged as one trade. A wrong number would break trust faster than no number.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What is in scope</h2>
+    <div>
+      <ul>
+        <li>A monthly review that finds the costliest habits automatically</li>
+        <li>At most three habits, each priced in rupees, with the trades behind it</li>
+        <li>One opt-in rule per habit, checked at the order screen</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <h2>What is out of scope (and why)</h2>
+    <div>
+      <ul>
+        <li><strong>Recommendations:</strong> that would be investment advice.</li>
+        <li><strong>Charts and dashboards:</strong> three insights beat fifteen charts.</li>
+        <li><strong>Comparing traders:</strong> privacy.</li>
+        <li><strong>Blocking orders:</strong> the trader stays in control.</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <h2>How this also helps solve Problem #2 of the assignment</h2>
+    <div>
+      <p>The order-screen rule is a position-risk alert in miniature: silent by default, one clear action, never blocking. Because the review already knows each trader’s costliest habits, live margin, expiry and exposure alerts for option sellers can be personal, not noisy.</p>
+    </div>
+  </section>
+  <section>
+    <h2>How I tested it</h2>
+    <div>
+      <p>Against a bar set before testing, <strong>45 of 45 checks passed</strong>, including 500 random tradebooks. <strong>Key fix:</strong> judging a spread’s two legs separately invented false habits, so they’re now one position. Details on page 3.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What I’d do next</h2>
+    <div>
+      <ol>
+        <li>Interview five option traders and run the review on real tradebooks.</li>
+        <li>Test against a 10% holdout for eight weeks.</li>
+        <li>Extend to live position-risk alerts for option sellers (Problem #2).</li>
+      </ol>
+      <p><strong>The review learns who you are as a trader; the live alert catches you in the moment.</strong></p>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <span class="refs">References (not part of the word count)</span>
+    ¹ SEBI, “Trading Behaviour of Individual Traders in the Equity Derivatives Segment (FY25–FY26)”, Aug 2026, Exec. Summary and Table 14. <a href="https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233601328.pdf">sebi.gov.in</a>
+  </footer>
+
+</div>
+
+<div class="page">
+  <header>
+    <div class="topline"><p class="problem">The prompts I used</p><p class="live">Artifact 02 · Trade Mirror</p></div>
+    <p class="p2-intro">In order, including the ones that didn’t work. Each row shows what happened and what I changed next.</p>
+  </header>
+  <table class="prompts">
+    <thead><tr><th>#</th><th>Prompt</th><th>What happened</th><th>What I changed next</th></tr></thead>
+    <tbody>
+        <tr><td class="n">1</td><td class="pr"><strong>Understand the brief.</strong>“Read the case brief. List the four problems, the hidden constraints in each one’s wording, and what reviewers grade on. Don’t recommend yet.”</td><td>Found the traps: “without another dashboard” (#2), “not a tutorial” (#4), “two or three habits” (#3). Reviewers grade framing, not polish.</td><td>Used the traps as design constraints from the start.</td></tr>
+        <tr><td class="n">2</td><td class="pr"><strong>Choose with explicit criteria.</strong>“Score all four on reach, severity, frequency, user fit, business lever and testability. Flag assumptions. Recommend one, and name the assumption that would change it.”</td><td>The first answers flipped between #2 and #3, depending on the criteria used (competition vs user value).</td><td>Dropped “beating other candidates” as a criterion. Judged only on user reach and business value.</td></tr>
+        <tr><td class="n">3</td><td class="pr"><strong>Pressure-test the decision.</strong>“Argue against your recommendation as a sceptical panel would. Answer each objection or concede.”</td><td>A second review showed that option buyers carry no margin risk, so #2’s core value reaches a minority of traders.</td><td>Committed to #3, with #2 as the next step for option sellers.</td></tr>
+        <tr><td class="n">4</td><td class="pr"><strong>Frame the problem.</strong>“Target user, job to be done, root cause, why a dashboard fails. Cite statistics from primary sources only.”</td><td>Framing: traders don’t lack information; they can’t see the habit, priced in rupees, when it costs them.</td><td>Made “insight → rule” the core idea: each habit ends in one opt-in rule.</td></tr>
+        <tr><td class="n">5</td><td class="pr"><strong>Design before building.</strong>“Architecture with all ₹ computed by code, at most 3 habits, opt-in rules, exits never checked, out-of-scope list.”</td><td>Got a full design: 5 habit detectors, an evals harness, a rules engine, 8 sample traders.</td><td>Sent it for review before writing any code.</td></tr>
+        <tr><td class="n">6</td><td class="pr"><strong>Review the design adversarially.</strong>“Find wrong maths, overstated ₹ costs, hedge legs or exits wrongly flagged, evals that pass trivially.”</td><td>Found 3 serious issues: spread legs judged separately, ₹ costs overstated, exits not protected.</td><td>Grouped spread legs into one position, counted only the extra size’s cost, made exits skip all rules.</td></tr>
+        <tr><td class="n">7</td><td class="pr"><strong>Data first, with ground truth.</strong>“Seeded generator: 5 planted-habit traders, 1 clean, 1 spread trader, 1 held out. Save which habits were planted.”</td><td>8 traders generated; each one’s planted habits are recorded for scoring.</td><td>Used these known answers to measure recall and precision.</td></tr>
+        <tr><td class="n">8</td><td class="pr"><strong>Ship bar before testing.</strong>“Pass/fail rules set in advance; implement as tests; show failures too.”</td><td>28/28 passed first time. That mostly proved my data and detectors agreed, since I built both.</td><td>Checked against the guide: added a tone check, a hand-calculated ₹ cost and a one-screen check → 30/30.</td></tr>
+        <tr><td class="n">9</td><td class="pr"><strong>UI around one user moment.</strong>“5 screens, one idea each, the broker’s visual style, no charts, works at 375px.”</td><td>The first UI showed everything at once. It was hard to follow and looked like a dashboard.</td><td>Rebuilt it as a 5-step story, with the rule firing inside a broker-style order window.</td></tr>
+        <tr><td class="n">10</td><td class="pr"><strong>Verify like a user.</strong>“Clean browser, no login, three traders, phone width. Report, don’t fix.”</td><td>Found two problems: the trader dropdown looked like a Mac system menu, and turning on two rules kept only one.</td><td>Built a custom trader picker and fixed the rules bug.</td></tr>
+        <tr><td class="n">11</td><td class="pr"><strong>One-pager from the evidence.</strong>“300–700 words, user impact before business impact, every number sourced, count the words.”</td><td>Verified SEBI’s original report: 90% of repeat losers lost again, and 97% of traders mainly buy options.</td><td>Cited exact tables, so the “start with option buyers” choice is backed by data.</td></tr>
+        <tr class="fail"><td class="n">12</td><td class="pr"><span class="failtag">Didn’t work</span><strong>“Make it like an Apple launch.”</strong></td><td>Read as hype, and ran over 700 words.</td><td>Switched to an Amazon-style press release with sourced claims.</td></tr>
+        <tr class="fail"><td class="n">13</td><td class="pr"><span class="failtag">Didn’t work</span><strong>“Make it more attention-grabbing” (the PDF design).</strong></td><td>The page filled with cards, badges and colours, and looked generic.</td><td>Switched to an editorial layout with one accent colour.</td></tr>
+        <tr class="fail"><td class="n">14</td><td class="pr"><span class="failtag">Didn’t work</span><strong>“Add more impact.”</strong></td><td>The content grew past one page and the word limit.</td><td>Learned to state scope, what must not change, and the limit in the prompt itself.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="page">
+  <header>
+    <div class="topline"><p class="problem">How I tested it</p><p class="live">Artifact 03 · Evals · all 45 checks also run live in the app</p></div>
+    <p class="p2-intro">Every test has a pass or fail rule, written <strong>before</strong> I ran anything. I planted bad habits in 8 made-up traders so I knew the right answers, then went further: 500 random tradebooks, and people who have never traded reading the screens.</p>
+  </header>
+
+  <p class="lbl3">The bar I set before testing</p>
+  <div class="bar3">
+    <div><b>Numbers</b>Every rupee is exactly right, checked by hand and by a second calculation.<span class="score">Pass</span></div>
+    <div><b>Finding habits</b>Finds every planted habit and invents none.<span class="score">9 / 9</span></div>
+    <div><b>Safety</b>Never advises, never blames, never blocks an exit.<span class="score">Pass</span></div>
+    <div><b>Random data</b>10 rules hold across 500 random tradebooks.<span class="score">10 / 10</span></div>
+    <div><b>Clarity</b>Non-traders answer 80% or more correctly.<span class="score">27 / 27</span></div>
+  </div>
+
+  <table class="evals">
+    <thead><tr><th>#</th><th>Check</th><th>What I tried</th><th>What should happen</th><th>What happened</th><th>Result</th><th>What I fixed</th></tr></thead>
+    <tbody>
+        <tr><td class="n">1</td><td class="c">Habit costs, worked out by hand</td><td class="i">5 tiny tradebooks, one per habit, with 3 traps: an oversized trade that wins, a hedged spread, a win that covers its charges</td><td class="e">Engine matches my hand working to the paisa</td><td class="a">5 of 5</td><td class="r pass">Pass</td><td class="f">The first version blamed the whole loss on the habit, not just the extra size</td></tr>
+        <tr><td class="n">2</td><td class="c">Every rupee on screen</td><td class="i">All 9 habit costs shown for the sample traders</td><td class="e">Each matches a second, separate calculation</td><td class="a">9 of 9</td><td class="r pass">Pass</td><td class="f">—</td></tr>
+        <tr><td class="n">3</td><td class="c">A hedged trade</td><td class="i">Buy one option and sell another together (a spread)</td><td class="e">Judged as one trade, never as a bad habit</td><td class="a">Correct</td><td class="r pass">Pass</td><td class="f">It was judged as two trades and invented false habits</td></tr>
+        <tr><td class="n">4</td><td class="c">Finds the right habits</td><td class="i">8 sample traders with 9 bad habits planted on purpose</td><td class="e">All 9 found, none invented</td><td class="a">9 of 9, 0 invented</td><td class="r pass">Pass</td><td class="f">—</td></tr>
+        <tr><td class="n">5</td><td class="c">An unseen trader</td><td class="i">One trader kept aside until the very end</td><td class="e">Both planted habits found, nothing invented</td><td class="a">Correct</td><td class="r pass">Pass</td><td class="f">Added so I wasn’t just passing my own test</td></tr>
+        <tr><td class="n">6</td><td class="c">Too little data</td><td class="i">Only a handful of trades</td><td class="e">No conclusions drawn</td><td class="a">None</td><td class="r pass">Pass</td><td class="f">Now needs 5 cases and ₹1,000 before flagging</td></tr>
+        <tr><td class="n">7</td><td class="c">Never advises or blames</td><td class="i">All 35 messages the app can show</td><td class="e">No buy/sell calls, predictions, or words like “mistake”</td><td class="a">0 found</td><td class="r pass">Pass</td><td class="f">Blame check added after reviewing the guide</td></tr>
+        <tr><td class="n">8</td><td class="c">Never blocks an exit</td><td class="i">Closing a trade while a rule is on</td><td class="e">Goes straight through; rules only warn</td><td class="a">Correct</td><td class="r pass">Pass</td><td class="f">The first design didn’t protect exits</td></tr>
+    </tbody>
+  </table>
+
+  <div class="blk" style="margin-top:3.2mm">
+    <h3>Fuzz test: 500 random tradebooks, fixed seed<span>10 of 10 rules hold; any failure can be replayed</span></h3>
+    <p>Random books with up to 20 days, 9 trades a day and about 1 in 5 trades hedged, each checked against rules that must hold for any input: every ₹ cost matches a separate recalculation, no cost is ever positive, nothing is flagged on too little data, a spread is never a “cheap expiry-day buy”, the text always shows the computed ₹, and exits are never checked.</p>
+    <p class="caught"><strong>What it caught:</strong> the first run passed, so I checked whether it was too easy. It was: purely random trades almost never form habits, so “charges eating small wins” was flagged in none of 500 books. I added habit-heavy books; those habits now appear in roughly 90–120 books, and every rule still holds. <strong>Lesson:</strong> a passing test needs a coverage check, or it can pass by testing nothing.</p>
+  </div>
+
+  <div class="blk">
+    <h3>Comprehension round: an AI proxy, not real users<span>27 of 27 answers correct</span></h3>
+    <p>Three AI testers role-played people who have never traded (a 24-year-old SIP investor who skims, a 49-year-old pharmacist who reads slowly, a 30-year-old sceptical of apps that push trading). Each read the text of three screens and answered 9 questions. All got every answer right, but the round surfaced what to fix:</p>
+    <ol class="learn">
+      <li><strong>The exit promise is invisible.</strong> All 3 guessed rules don’t stop an exit, but none was sure. <em>Fix:</em> say “Closing a trade is never checked” on the rule screen.</li>
+      <li><strong>Jargon and hidden maths.</strong> “Lots”, “CE” and “premium” confused all 3; two couldn’t see how ₹4 × 4 lots became ₹1,040. <em>Fix:</em> lead with rupees and show “4 lots × 65 = 260 units × ₹4”.</li>
+      <li><strong>Say the best line outright.</strong> One tester read Vikram’s ₹13,771 habit, bigger than his ₹13,129 loss, as a bug. <em>Fix:</em> “Without this habit, your month would have ended about ₹642 up.”</li>
+    </ol>
+  </div>
+
+  <div class="two3">
+    <div class="decision">
+      <p><strong>Ship decision.</strong> Good enough to ship as a demo: every check meets the bar set in advance. Before real users: a comprehension round with real non-traders, and limits tuned on real trades.</p>
+    </div>
+    <div>
+      <p><strong>What these tests can’t prove</strong></p>
+      <ul>
+        <li>I wrote both the sample traders and the habit checks; the unseen trader and random books help, but real tradebooks are the true test.</li>
+        <li>Limits like “1.5× usual size” and “30 minutes” are assumptions until tested on real trades.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <header>
+    <div class="topline"><p class="problem">Try it yourself</p><p class="live">Artifact 04 · Working app</p></div>
+  </header>
+
+  <div class="linkcard">
+    <div>
+      <a class="url" href="https://trade-mirror-nine.vercel.app">https://trade-mirror-nine.vercel.app</a>
+      <p>Opens straight into a sample trader’s month: no login, no signup, nothing to upload. Works on a laptop or a phone.</p>
+    </div>
+    <div><div id="qr"></div><div class="qrcap">Scan to open on your phone</div></div>
+  </div>
+
+  <div class="grid4">
+    <div>
+      <p class="h4">Submission checklist</p>
+      <ul class="checks">
+        <li>Built with a similar tool<span>An AI coding assistant (React + Vite), deployed on Vercel</span></li>
+        <li>Opens without login or signup<span>Checked on the public link with no saved login</span></li>
+        <li>Sample data is preloaded<span>8 sample traders; the first one opens automatically</span></li>
+        <li>The main flow works from start to finish<span>Your month → the habit → your rule → the order check → summary</span></li>
+        <li>Shows a demo note<span>Every screen: “Synthetic data … not investment advice”</span></li>
+        <li>Anyone with the link can view<span>Public link; no account or permission needed</span></li>
+        <li>Tested in a fresh browser and at phone size<span>Clean browser session, and the phone layout at 375 × 812</span></li>
+      </ul>
+    </div>
+    <div>
+      <p class="h4">A 60-second tour</p>
+      <ol class="tour">
+        <li><strong>Open the link.</strong> Rahul’s month loads: one habit cost Rahul ₹13,324.</li>
+        <li><strong>Show me.</strong> See the habit, its rupee cost and the trades behind it.</li>
+        <li><strong>Turn it into a rule.</strong> Flip the switch.</li>
+        <li><strong>See it in action.</strong> Place the order: the rule warns you. Switch to “Exit a position” and it goes straight through.</li>
+        <li><strong>Try another trader</strong> from the picker at the top right.</li>
+        <li><strong>Open the Evals tab</strong> to watch all 45 checks run live.</li>
+      </ol>
+
+      <p class="h4" style="margin-top:5mm">The sample traders</p>
+      <table class="traders">
+        <tr><td>Rahul</td><td>Sizes up right after a loss</td></tr>
+        <tr><td>Sneha</td><td>Buys cheap options on expiry day</td></tr>
+        <tr><td>Arjun</td><td>Holds losing trades too long</td></tr>
+        <tr><td>Kavya</td><td>Trades too often; charges eat small wins</td></tr>
+        <tr><td>Vikram</td><td>Two habits at once</td></tr>
+        <tr><td>Meera</td><td>Disciplined: no habits flagged</td></tr>
+        <tr><td>Farhan</td><td>Only hedged trades: nothing flagged</td></tr>
+        <tr><td>Ishaan</td><td>Kept aside as an unseen test trader</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  try {
+    var q = qrcode(0, 'M'); q.addData('https://trade-mirror-nine.vercel.app'); q.make();
+    document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  } catch (e) {}
+</script>
+</body>
+</html>
